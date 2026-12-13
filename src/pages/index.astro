@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import Features from '../components/Features.astro';
+import Clients from '../components/Clients.astro';
+import Workflow from '../components/Workflow.astro';
+import Modules from '../components/Modules.astro';
+import Integrations from '../components/Integrations.astro';
+import SatuSehat from '../components/SatuSehat.astro';
+import Pricing from '../components/Pricing.astro';
+import Faq from '../components/Faq.astro';
+import CtaFooter from '../components/CtaFooter.astro';
+---
+<Layout
+  title="Medisafe — Sistem Informasi Manajemen Klinik Terintegrasi BPJS & SATUSEHAT"
+  description="Medisafe: SIM Klinik berbasis cloud. Rekam medis elektronik, pendaftaran & antrean, farmasi, laboratorium, kasir, HRD, dan laporan — terintegrasi BPJS & SATUSEHAT."
+>
+  <Navbar />
+  <main>
+    <Hero />
+    <Features />
+    <Clients />
+    <Workflow />
+    <Modules />
+    <Integrations />
+    <SatuSehat />
+    <Pricing />
+    <Faq />
+    <CtaFooter />
+  </main>
+</Layout>

@@ -1,0 +1,68 @@
+---
+import { clients, clientArea } from '../data/clients';
+const half = Math.ceil(clients.length / 2);
+const rows = [clients.slice(0, half), clients.slice(half)];
+const initials = (name: string) =>
+  name.replace(/^Klinik (Pratama )?/i, '').split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+---
+<section class="section clients" id="klien">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>Klien Kami</span>
+      <h2>Dipercaya <span class="text-grad">{clients.length} klinik</span> untuk layanan sehari-hari</h2>
+      <p>Klinik pratama di {clientArea} sudah menjalankan pendaftaran, RME, farmasi, hingga kasir dengan Medisafe.</p>
+    </div>
+  </div>
+
+  <div class="marquee reveal" aria-label={`Daftar ${clients.length} klinik pengguna Medisafe`}>
+    {rows.map((row, r) => (
+      <div class:list={['track', { reverse: r === 1 }]}>
+        {[0, 1].map((dup) => (
+          <ul class="group" aria-hidden={dup === 1 ? 'true' : undefined}>
+            {row.map((c, i) => (
+              <li>
+                {c.logo
+                  ? <img src={c.logo} alt="" width="44" height="44" />
+                  : <span class:list={['ini', { alt: i % 2 }]}>{initials(c.name)}</span>}
+                {c.name}
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .clients { overflow: hidden; }
+  .marquee {
+    display: flex; flex-direction: column; gap: 14px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .track { display: flex; width: max-content; animation: scroll 60s linear infinite; }
+  .track.reverse { animation-direction: reverse; animation-duration: 70s; }
+  .marquee:hover .track { animation-play-state: paused; }
+  .group { list-style: none; margin: 0; padding: 0 14px 0 0; display: flex; gap: 14px; }
+  .group li {
+    display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
+    padding: 10px 22px 10px 10px; border-radius: 16px; background: #fff; border: 1px solid var(--line);
+    box-shadow: var(--shadow); font-weight: 700; font-size: 15px; color: var(--ink);
+  }
+  .group li img, .ini { flex: none; width: 44px; height: 44px; border-radius: 10px; }
+  .group li img { object-fit: contain; background: #fff; }
+  .ini {
+    display: grid; place-items: center; font-size: 14px; font-weight: 800; letter-spacing: .02em;
+    color: var(--pink); background: var(--pink-50);
+  }
+  .ini.alt { color: var(--blue-600); background: var(--blue-50); }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee { -webkit-mask-image: none; mask-image: none; }
+    .track { animation: none; width: auto; justify-content: center; }
+    .group { flex-wrap: wrap; justify-content: center; padding: 0 20px; }
+    .group[aria-hidden='true'] { display: none; }
+  }
+</style>

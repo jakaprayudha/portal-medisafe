@@ -1,0 +1,103 @@
+---
+import Icon from './Icon.astro';
+import { integrationGroups, integrations } from '../data/content';
+---
+<section class="section soft" id="integrasi">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>Integrasi</span>
+      <h2>Terhubung dengan <span class="text-grad">ekosistem kesehatan nasional</span></h2>
+      <p>
+        Bridging langsung ke BPJS Kesehatan, SATUSEHAT Kemenkes, dan Dinas Kesehatan wilayah.
+        Semua status pengiriman dipantau dari Medisafe, tanpa login ke banyak portal.
+      </p>
+    </div>
+
+    <div class="groups">
+      {integrationGroups.map((g, i) => (
+        <article class:list={['group card reveal', g.color]} style={`transition-delay:${i * 80}ms`}>
+          <header>
+            <div class="g-ic"><Icon name={g.icon} size={22} /></div>
+            <div class="g-title">
+              <h3>{g.name}</h3>
+              <span>{g.desc}</span>
+            </div>
+          </header>
+          <ul>
+            {g.items.map((it) => (
+              <li>
+                <span class="tick"><Icon name="check" size={13} /></span>
+                <span class="txt">
+                  <b>{it.name}</b>
+                  <small>{it.desc}</small>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+
+    <div class="others card reveal">
+      <div class="others-label">
+        <b>Integrasi lainnya</b>
+        <span>Pendukung operasional klinik</span>
+      </div>
+      {integrations.map((it) => (
+        <div class="other">
+          <div class="o-ic"><Icon name={it.icon} size={20} /></div>
+          <span class="txt">
+            <b>{it.name}</b>
+            <small>{it.desc}</small>
+          </span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
+  .group { padding: 28px; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+  .group::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; }
+  .group.blue::before { background: var(--blue); }
+  .group.pink::before { background: var(--pink); }
+
+  .group header { display: flex; gap: 14px; align-items: center; padding-bottom: 20px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .g-ic { flex: none; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; color: #fff; }
+  .blue .g-ic { background: var(--blue); }
+  .pink .g-ic { background: var(--pink); }
+  .g-title h3 { font-size: 19px; font-weight: 800; }
+  .g-title span { display: block; color: var(--ink-3); font-size: 14px; margin-top: 2px; }
+
+  .group ul { list-style: none; margin: 0; padding: 0; }
+  .group li { display: flex; gap: 12px; align-items: flex-start; padding: 14px 0; }
+  .group li + li { border-top: 1px dashed var(--line); }
+  .tick { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; margin-top: 1px; }
+  .blue .tick { background: var(--blue-50); color: var(--blue-600); }
+  .pink .tick { background: var(--pink-50); color: var(--pink); }
+  .txt { display: flex; flex-direction: column; gap: 2px; }
+  .txt b { font-size: 15.5px; line-height: 1.35; }
+  .txt small { color: var(--ink-2); font-size: 13.5px; line-height: 1.45; }
+
+  .others {
+    margin-top: 22px; padding: 22px 28px;
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; align-items: center;
+  }
+  .others-label b { display: block; font-size: 17px; font-weight: 800; }
+  .others-label span { color: var(--ink-3); font-size: 14px; }
+  .other { display: flex; align-items: center; gap: 14px; padding-left: 22px; border-left: 1px solid var(--line); }
+  .o-ic { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--pink-50); color: var(--pink); }
+  .other + .other .o-ic { background: var(--blue-50); color: var(--blue-600); }
+
+  @media (max-width: 1024px) {
+    .groups { grid-template-columns: repeat(2, 1fr); }
+    .group:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 680px) {
+    .groups { grid-template-columns: 1fr; }
+    .group { padding: 24px; }
+    .others { grid-template-columns: 1fr; gap: 16px; padding: 22px 24px; }
+    .other { padding: 16px 0 0; border-left: 0; border-top: 1px dashed var(--line); }
+  }
+</style>

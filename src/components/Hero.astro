@@ -1,0 +1,162 @@
+---
+import Icon from './Icon.astro';
+import { site, waLink } from '../data/site';
+const bars = [42, 58, 50, 72, 64, 88, 76];
+const days = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+---
+<section class="hero">
+  <div class="blob b1" aria-hidden="true"></div>
+  <div class="blob b2" aria-hidden="true"></div>
+  <div class="container hero-grid">
+    <div class="copy reveal">
+      <span class="eyebrow"><span class="dot"></span>Sistem Informasi Manajemen Klinik</span>
+      <h1>
+        Kelola klinik <span class="c-pink">lebih cepat</span>,
+        <span class="c-blue">aman</span> &amp; terintegrasi
+      </h1>
+      <p class="lead">
+        Pendaftaran, rekam medis elektronik, farmasi, laboratorium, kasir, hingga HRD —
+        semua dalam satu platform yang sudah terhubung dengan <strong>BPJS</strong> dan <strong>SATUSEHAT</strong>.
+      </p>
+      <div class="cta">
+        <a href={waLink()} target="_blank" rel="noopener" class="btn btn-primary">
+          Jadwalkan Demo Gratis <Icon name="arrow" size={18} />
+        </a>
+        <a href={site.appUrl} class="btn btn-outline">
+          <Icon name="play" size={16} /> Masuk Aplikasi
+        </a>
+      </div>
+      <ul class="trust">
+        <li><Icon name="cloud" size={18} /> Berbasis cloud</li>
+        <li><Icon name="lock" size={18} /> Hak akses per peran</li>
+        <li><Icon name="shield" size={18} /> Sesuai regulasi RME</li>
+      </ul>
+    </div>
+
+    <div class="visual reveal" aria-hidden="true">
+      <div class="mock">
+        <div class="mock-top">
+          <span></span><span></span><span></span>
+          <div class="url">app.medisafe.id</div>
+        </div>
+        <div class="mock-body">
+          <aside class="side">
+            <img src="/icon.png" alt="" class="side-logo" />
+            {['file', 'users', 'pill', 'flask', 'wallet', 'chart'].map((n, i) => (
+              <div class:list={['side-item', { active: i === 0 }]}><Icon name={n} size={16} /></div>
+            ))}
+          </aside>
+          <div class="main">
+            <div class="m-head">
+              <div>
+                <small>Dashboard</small>
+                <b>Selamat pagi, dr. Andini</b>
+              </div>
+              <div class="pill-live"><i></i> SATUSEHAT terhubung</div>
+            </div>
+            <div class="kpis">
+              <div class="kpi"><small>Kunjungan hari ini</small><b>128</b><em class="up">+12%</em></div>
+              <div class="kpi"><small>Antrean aktif</small><b>17</b><em>4 poli</em></div>
+              <div class="kpi"><small>Resep diproses</small><b>64</b><em class="up">+8%</em></div>
+            </div>
+            <div class="chart">
+              <div class="chart-head"><b>Kunjungan 7 hari</b><small>Poli Umum · Gigi · KIA</small></div>
+              <div class="bars">
+                {bars.map((h, i) => (
+                  <div class="bar-col">
+                    <div class="bar" style={`--h:${h}%`}></div>
+                    <small>{days[i]}</small>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="float f1">
+        <div class="f-ic pink"><Icon name="check" size={18} /></div>
+        <div><b>Klaim BPJS terkirim</b><small>SEP 0301R0011224V000123</small></div>
+      </div>
+      <div class="float f2">
+        <div class="f-ic blue"><Icon name="pill" size={18} /></div>
+        <div><b>Resep baru masuk</b><small>Antrean farmasi A-021</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; overflow: hidden; padding: 72px 0 112px; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .45; z-index: -1; }
+  .b1 { width: 520px; height: 520px; background: #ffd1e7; top: -160px; right: -120px; }
+  .b2 { width: 460px; height: 460px; background: #cdeafb; bottom: -200px; left: -160px; }
+
+  .hero-grid { display: grid; grid-template-columns: 1.02fr 1fr; gap: 56px; align-items: center; }
+  h1 { font-size: clamp(36px, 5.2vw, 60px); font-weight: 800; margin: 22px 0 20px; }
+  .lead { font-size: 18px; color: var(--ink-2); max-width: 540px; }
+  .lead strong { color: var(--ink); }
+  .cta { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 32px; }
+  .trust { list-style: none; padding: 0; margin: 32px 0 0; display: flex; flex-wrap: wrap; gap: 10px 24px; }
+  .trust li { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+  .trust :global(svg) { color: var(--blue); }
+
+  .visual { position: relative; }
+  .mock { background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow-lg); overflow: hidden; }
+  .mock-top { display: flex; align-items: center; gap: 6px; padding: 12px 14px; background: var(--bg-soft); border-bottom: 1px solid var(--line); }
+  .mock-top > span { width: 10px; height: 10px; border-radius: 50%; background: #e2e7ee; }
+  .mock-top > span:nth-child(1) { background: #ff6b6b; }
+  .mock-top > span:nth-child(2) { background: #ffc24b; }
+  .mock-top > span:nth-child(3) { background: #3ccf7a; }
+  .url { margin-left: 12px; font-size: 12px; color: var(--ink-3); background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 3px 12px; }
+  .mock-body { display: grid; grid-template-columns: 58px 1fr; min-height: 360px; }
+  .side { border-right: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px 0; }
+  .side-logo { width: 28px; margin-bottom: 8px; }
+  .side-item { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; color: var(--ink-3); }
+  .side-item.active { background: var(--pink-50); color: var(--pink); }
+  .main { padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+  .m-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .m-head small { display: block; color: var(--ink-3); font-size: 11px; }
+  .m-head b { font-size: 15px; }
+  .pill-live { font-size: 11px; font-weight: 700; color: #138a4b; background: #e6f8ee; padding: 5px 10px; border-radius: 999px; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .pill-live i { width: 6px; height: 6px; border-radius: 50%; background: #22b866; }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .kpi { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .kpi small { display: block; font-size: 10.5px; color: var(--ink-3); }
+  .kpi b { font-size: 22px; display: block; }
+  .kpi em { font-style: normal; font-size: 11px; color: var(--ink-3); font-weight: 600; }
+  .kpi em.up { color: #138a4b; }
+  .chart { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; flex: 1; display: flex; flex-direction: column; }
+  .chart-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .chart-head b { font-size: 13px; }
+  .chart-head small { font-size: 10.5px; color: var(--ink-3); }
+  .bars { flex: 1; display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; align-items: end; margin-top: 12px; min-height: 130px; }
+  .bar-col { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; }
+  .bar { width: 100%; height: var(--h); border-radius: 6px 6px 3px 3px; background: linear-gradient(180deg, var(--blue), #a9d8f3); }
+  .bar-col:nth-child(6) .bar { background: linear-gradient(180deg, var(--pink), #f7a3cd); }
+  .bar-col small { font-size: 10px; color: var(--ink-3); }
+
+  .float { position: absolute; display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; box-shadow: var(--shadow-lg); animation: bob 5s ease-in-out infinite; }
+  .float b { display: block; font-size: 13px; }
+  .float small { font-size: 11.5px; color: var(--ink-3); }
+  .f-ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; color: #fff; }
+  .f-ic.pink { background: var(--pink); }
+  .f-ic.blue { background: var(--blue); }
+  .f1 { left: -36px; bottom: -26px; }
+  .f2 { right: -24px; top: -22px; animation-delay: -2.5s; }
+  @keyframes bob { 50% { transform: translateY(-8px); } }
+  @media (prefers-reduced-motion: reduce) { .float { animation: none; } }
+
+  @media (max-width: 1024px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .visual { max-width: 620px; margin: 24px auto 0; width: 100%; }
+    .f1 { left: -8px; }
+    .f2 { right: -8px; }
+  }
+  @media (max-width: 560px) {
+    .hero { padding: 40px 0 72px; }
+    .float { display: none; }
+    .kpi b { font-size: 18px; }
+    .pill-live { display: none; }
+  }
+</style>

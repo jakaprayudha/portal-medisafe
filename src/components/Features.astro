@@ -1,0 +1,66 @@
+---
+import Icon from './Icon.astro';
+import { features } from '../data/content';
+import { clients } from '../data/clients';
+const stats = [
+  { v: '50+', l: 'Menu & laporan siap pakai' },
+  { v: '9', l: 'Modul terintegrasi' },
+  { v: '24/7', l: 'Akses dari mana saja' },
+  { v: String(clients.length), l: 'Klinik aktif menggunakan' },
+];
+---
+<section class="stats-strip">
+  <div class="container stats">
+    {stats.map((s) => (
+      <div class="stat reveal"><b class="text-grad">{s.v}</b><span>{s.l}</span></div>
+    ))}
+  </div>
+</section>
+
+<section class="section" id="fitur">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>Fitur Unggulan</span>
+      <h2>Semua kebutuhan operasional klinik, <span class="text-grad">dalam satu sistem</span></h2>
+      <p>Dari pasien datang hingga laporan bulanan — tanpa pindah aplikasi, tanpa input berulang.</p>
+    </div>
+    <div class="grid">
+      {features.map((f, i) => (
+        <article class="card feat reveal" style={`transition-delay:${(i % 3) * 70}ms`}>
+          <div class:list={['ic', i % 2 ? 'blue' : 'pink']}><Icon name={f.icon} size={22} /></div>
+          <h3>{f.title}</h3>
+          <p>{f.desc}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .stats-strip { border-block: 1px solid var(--line); background: #fff; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .stat { padding: 30px 16px; text-align: center; display: flex; flex-direction: column; gap: 4px; }
+  .stat + .stat { border-left: 1px solid var(--line); }
+  .stat b { font-size: 36px; font-weight: 800; line-height: 1.1; }
+  .stat span { font-size: 14px; color: var(--ink-2); font-weight: 500; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .feat { padding: 28px; transition: transform .25s ease, box-shadow .25s ease, border-color .25s, opacity .6s ease; }
+  .feat:hover { transform: translateY(-4px); border-color: #f6c1dc; box-shadow: var(--shadow-lg); }
+  .ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 18px; }
+  .ic.pink { background: var(--pink-50); color: var(--pink); }
+  .ic.blue { background: var(--blue-50); color: var(--blue-600); }
+  h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  .feat p { color: var(--ink-2); font-size: 15px; }
+
+  @media (max-width: 960px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(3) { border-left: 0; }
+    .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 620px) {
+    .grid { grid-template-columns: 1fr; }
+    .stat b { font-size: 28px; }
+  }
+</style>

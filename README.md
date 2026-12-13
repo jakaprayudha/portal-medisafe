@@ -1,0 +1,91 @@
+# Portal Medisafe
+
+Landing page resmi **Medisafe**, Sistem Informasi Manajemen Klinik (SIM Klinik) berbasis cloud yang terintegrasi dengan BPJS Kesehatan, SATUSEHAT Kemenkes, dan Dinas Kesehatan wilayah.
+
+Dibangun dengan [Astro](https://astro.build): output statis, tanpa framework UI tambahan, dan CSS murni.
+
+Aplikasi: [app.medisafe.id](https://app.medisafe.id/)
+
+## Menjalankan secara lokal
+
+Butuh **Node.js 18.20+** (disarankan Node 20).
+
+```bash
+npm install
+npm run dev        # http://localhost:4321
+```
+
+| Perintah          | Fungsi                                        |
+| ----------------- | --------------------------------------------- |
+| `npm run dev`     | Server pengembangan dengan hot reload         |
+| `npm run build`   | Build produksi ke folder `dist/`              |
+| `npm run preview` | Menjalankan hasil build secara lokal          |
+
+> Jika tampilan di `npm run dev` tidak berubah setelah mengedit komponen, hentikan server, hapus `node_modules/.vite` dan `.astro`, jalankan ulang, lalu lakukan hard refresh di browser (Cmd/Ctrl + Shift + R).
+
+## Struktur proyek
+
+```
+public/
+  logo.png, icon.png        Logo & favicon Medisafe
+  clients/                  Logo klinik pengguna (PNG, maks. 240px)
+src/
+  pages/index.astro         Halaman utama (urutan section)
+  layouts/Layout.astro      <head>, font, meta SEO, animasi reveal
+  styles/global.css         Warna brand, tipografi, tombol, util
+  components/
+    Navbar.astro            Navigasi + menu mobile
+    Hero.astro              Judul utama & mockup dashboard
+    Features.astro          Strip angka + 9 fitur unggulan
+    Clients.astro           Marquee klinik pengguna
+    Workflow.astro          Alur layanan pendaftaran → kasir
+    Modules.astro           Tab modul per peran
+    Integrations.astro      BPJS, SATUSEHAT, Dinkes, dll.
+    SatuSehat.astro         19 resource SATUSEHAT
+    Pricing.astro           Paket harga + tabel perbandingan
+    Faq.astro               Pertanyaan umum
+    CtaFooter.astro         Ajakan WhatsApp & footer
+    Icon.astro              Ikon SVG inline
+  data/
+    site.ts                 Kontak (WhatsApp, email), URL aplikasi
+    content.ts              Teks fitur, modul, integrasi, harga, FAQ
+    clients.ts              Daftar klinik pengguna
+```
+
+## Mengubah konten
+
+Hampir semua teks ada di `src/data/`, jadi tidak perlu menyentuh komponen.
+
+- **Nomor WhatsApp / email**: `src/data/site.ts`
+- **Harga & isi paket**: `plans` di `src/data/content.ts`
+- **Tabel perbandingan fitur**: `comparison` di `src/data/content.ts`. Setiap baris berisi `v: [Mandiri, Pratama, Utama]` dengan nilai `true` (termasuk), `false` (tidak), atau teks seperti `'Unlimited'`. Tambahkan `soon: true` untuk memberi label *Segera hadir*.
+- **Resource SATUSEHAT**: `satusehatResources` di `src/data/content.ts`
+- **Integrasi**: `integrationGroups` dan `integrations` di `src/data/content.ts`
+- **FAQ**: `faqs` di `src/data/content.ts`
+
+### Menambah klinik pengguna
+
+1. Simpan logo klinik ke `public/clients/nama-klinik.png` (persegi, maks. 240px).
+2. Tambahkan entri di `src/data/clients.ts`:
+   ```ts
+   { name: 'Klinik Contoh', logo: '/clients/klinik-contoh.png' },
+   ```
+   Tanpa `logo`, klinik tampil dengan inisial namanya.
+
+Angka "klinik aktif" di halaman dihitung otomatis dari jumlah entri.
+
+## Warna brand
+
+| Token          | Nilai     |
+| -------------- | --------- |
+| `--pink`       | `#ec1380` |
+| `--blue`       | `#52b0e6` |
+| `--ink` (teks) | `#0f1b2d` |
+
+Font: [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans).
+
+## Deploy
+
+Hasil `npm run build` adalah file statis di `dist/`, yang bisa di-hosting di mana saja: Netlify, Vercel, Cloudflare Pages, GitHub Pages, atau server Nginx/Apache biasa.
+
+Sesuaikan `site` di `astro.config.mjs` dengan domain produksi.

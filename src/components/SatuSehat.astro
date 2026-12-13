@@ -1,0 +1,82 @@
+---
+import Icon from './Icon.astro';
+import { satusehatResources, satusehatUrl } from '../data/content';
+---
+<section class="section" id="satusehat">
+  <div class="container">
+    <div class="head reveal">
+      <div class="badge">
+        <div class="big text-grad">{satusehatResources.length}</div>
+        <div class="badge-txt">
+          <b>Indikator SATUSEHAT</b>
+          <span><i></i> Sudah rilis · Production</span>
+        </div>
+      </div>
+      <div class="copy">
+        <span class="eyebrow"><span class="dot"></span>Terdaftar di SATUSEHAT Kemenkes</span>
+        <h2>{satusehatResources.length} resource RME <span class="text-grad">sudah terkirim</span> ke SATUSEHAT</h2>
+        <p>
+          Medisafe tercatat sebagai Penyedia Sistem RME di platform SATUSEHAT. Data klinik Anda dikirim
+          memakai kode akses API milik faskes sendiri, di environment production.
+        </p>
+        <a href={satusehatUrl} target="_blank" rel="noopener" class="src">
+          Lihat di platform SATUSEHAT <Icon name="arrow" size={16} />
+        </a>
+      </div>
+    </div>
+
+    <ol class="res">
+      {satusehatResources.map((r, i) => (
+        <li class="reveal" style={`transition-delay:${(i % 4) * 50}ms`}>
+          <span class="n">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <b>{r.name}</b>
+            <code>{r.fhir}</code>
+          </div>
+          <span class="ok" title="Sudah rilis"><Icon name="check" size={14} /></span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .head { display: grid; grid-template-columns: 300px 1fr; gap: 48px; align-items: center; margin-bottom: 48px; }
+  .badge {
+    border-radius: 24px; padding: 32px 28px; text-align: center; background: #fff;
+    border: 1px solid var(--line); box-shadow: var(--shadow-lg); position: relative; overflow: hidden;
+  }
+  .badge::before { content: ''; position: absolute; inset: 0 0 auto; height: 6px; background: var(--grad); }
+  .big { font-size: 96px; font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+  .badge-txt b { display: block; font-size: 18px; margin-top: 8px; }
+  .badge-txt span {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 12px;
+    font-size: 12.5px; font-weight: 700; color: #138a4b; background: #e6f8ee; padding: 5px 12px; border-radius: 999px;
+  }
+  .badge-txt i { width: 7px; height: 7px; border-radius: 50%; background: #22b866; }
+  .copy h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; margin: 16px 0 14px; }
+  .copy p { color: var(--ink-2); font-size: 17px; max-width: 620px; }
+  .src { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; font-weight: 700; color: var(--blue-600); }
+  .src:hover { color: var(--pink); }
+
+  .res { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .res li {
+    display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px;
+    background: #fff; border: 1px solid var(--line); transition: border-color .2s, box-shadow .2s, opacity .6s ease, transform .6s ease;
+  }
+  .res li:hover { border-color: #f6c1dc; box-shadow: var(--shadow); }
+  .n { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 13px; font-weight: 800; color: var(--pink); background: var(--pink-50); }
+  .res li:nth-child(even) .n { color: var(--blue-600); background: var(--blue-50); }
+  .res div { min-width: 0; flex: 1; }
+  .res b { display: block; font-size: 14.5px; line-height: 1.3; }
+  .res code { font-size: 12px; color: var(--ink-3); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+  .ok { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: #22b866; color: #fff; }
+
+  @media (max-width: 1024px) { .res { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 860px) {
+    .head { grid-template-columns: 1fr; gap: 28px; }
+    .badge { max-width: 320px; }
+    .res { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 520px) { .res { grid-template-columns: 1fr; } }
+</style>

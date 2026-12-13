@@ -1,0 +1,82 @@
+---
+import Icon from './Icon.astro';
+import { site, waLink } from '../data/site';
+const links = [
+  { href: '#fitur', label: 'Fitur' },
+  { href: '#klien', label: 'Klien' },
+  { href: '#integrasi', label: 'Integrasi' },
+  { href: '#satusehat', label: 'SATUSEHAT' },
+  { href: '#harga', label: 'Harga' },
+  { href: '#faq', label: 'FAQ' },
+];
+---
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#" class="brand" aria-label="Medisafe beranda">
+      <img src="/logo.png" alt="Medisafe" width="129" height="44" />
+    </a>
+    <nav class="links" aria-label="Navigasi utama">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+    <div class="actions">
+      <a href={site.appUrl} class="login">Masuk</a>
+      <a href={waLink()} target="_blank" rel="noopener" class="btn btn-primary">Jadwalkan Demo</a>
+      <button class="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu">
+        <Icon name="menu" />
+      </button>
+    </div>
+  </div>
+  <div class="mobile" id="mobile-menu" hidden>
+    {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    <a href={site.appUrl}>Masuk ke Aplikasi</a>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255, 255, 255, .82);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .nav.scrolled { border-color: var(--line); box-shadow: 0 6px 20px -16px rgba(15, 27, 45, .4); }
+  .nav-inner { display: flex; align-items: center; gap: 32px; height: 72px; }
+  .brand img { height: 44px; width: auto; }
+  .links { display: flex; gap: 28px; margin-left: 12px; }
+  .links a, .login { font-weight: 600; font-size: 15px; color: var(--ink-2); transition: color .15s; }
+  .links a:hover, .login:hover { color: var(--pink); }
+  .actions { margin-left: auto; display: flex; align-items: center; gap: 20px; }
+  .actions .btn { padding: 11px 18px; font-size: 14px; }
+  .burger { display: none; background: none; border: 0; padding: 6px; color: var(--ink); cursor: pointer; }
+  .mobile { display: flex; flex-direction: column; padding: 8px 20px 20px; border-top: 1px solid var(--line); background: #fff; }
+  .mobile[hidden] { display: none; }
+  .mobile a { padding: 12px 0; font-weight: 600; border-bottom: 1px solid var(--line); }
+  @media (max-width: 960px) {
+    .links, .login { display: none; }
+    .burger { display: inline-flex; }
+  }
+  @media (max-width: 480px) {
+    .actions .btn { display: none; }
+    .brand img { height: 38px; }
+  }
+</style>
+
+<script>
+  const nav = document.getElementById('nav')!;
+  const burger = nav.querySelector<HTMLButtonElement>('.burger')!;
+  const menu = document.getElementById('mobile-menu')!;
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  burger.addEventListener('click', () => {
+    const open = menu.hidden;
+    menu.hidden = !open;
+    burger.setAttribute('aria-expanded', String(open));
+  });
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+    menu.hidden = true;
+    burger.setAttribute('aria-expanded', 'false');
+  }));
+</script>

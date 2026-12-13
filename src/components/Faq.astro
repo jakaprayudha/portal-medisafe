@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+import { faqs } from '../data/content';
+---
+<section class="section" id="faq">
+  <div class="container narrow">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>FAQ</span>
+      <h2>Pertanyaan yang sering diajukan</h2>
+    </div>
+    <div class="list">
+      {faqs.map((f, i) => (
+        <details class="item reveal" open={i === 0}>
+          <summary>{f.q}<span class="pm"><Icon name="plus" size={18} /></span></summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .narrow { max-width: 820px; }
+  .list { display: grid; gap: 12px; }
+  .item { border: 1px solid var(--line); border-radius: 14px; background: #fff; transition: border-color .2s, box-shadow .2s, opacity .6s ease, transform .6s ease; }
+  .item[open] { border-color: #f6c1dc; box-shadow: var(--shadow); }
+  summary {
+    list-style: none; cursor: pointer; padding: 20px 22px; font-weight: 700; font-size: 16.5px;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .pm { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-soft); color: var(--ink-2); transition: transform .25s, background .2s, color .2s; }
+  .item[open] .pm { transform: rotate(45deg); background: var(--pink); color: #fff; }
+  .item p { padding: 0 22px 22px; color: var(--ink-2); }
+</style>
