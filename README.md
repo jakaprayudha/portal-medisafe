@@ -89,3 +89,15 @@ Font: [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans).
 Hasil `npm run build` adalah file statis di `dist/`, yang bisa di-hosting di mana saja: Netlify, Vercel, Cloudflare Pages, GitHub Pages, atau server Nginx/Apache biasa.
 
 Sesuaikan `site` di `astro.config.mjs` dengan domain produksi.
+
+## Deploy ke medisafe.sehatdigital.id
+
+Website ini dilayani di **https://medisafe.sehatdigital.id** (hosting Hostinger, folder `domains/sehatdigital.id/public_html/medisafe`).
+
+```sh
+npm run deploy       # build lalu rsync ke server
+```
+
+- Butuh kunci SSH `~/.ssh/imzack_hostinger` yang terdaftar di hPanel → SSH Access.
+- `rsync --delete`: isi folder subdomain disamakan persis dengan `dist/`.
+- `public/.htaccess` ikut ter-upload (HTTPS, 404, cache aset).

@@ -1,0 +1,20 @@
+# Hosting Apache/LiteSpeed (Hostinger) untuk medisafe.sehatdigital.id
+Options -Indexes
+DirectoryIndex index.html
+# Situs satu halaman: alamat yang tidak ada menampilkan beranda (status tetap 404)
+ErrorDocument 404 /index.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Paksa HTTPS
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+<FilesMatch "\.(js|css|woff2?)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+</IfModule>
