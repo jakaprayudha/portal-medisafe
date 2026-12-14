@@ -7,5 +7,5 @@ export const site = {
   email: 'halo@medisafe.id', // TODO: sesuaikan email resmi
 };
 
-export const waLink = (text = 'Halo Medisafe, saya ingin konsultasi & demo SIM Klinik.') =>
+export const waLink = (text = 'Halo Admin Medisafe, saya ingin tahu lebih lanjut tentang SIM Klinik Medisafe.') =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
