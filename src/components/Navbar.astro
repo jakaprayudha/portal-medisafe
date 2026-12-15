@@ -50,10 +50,10 @@ const links = [
   .actions { margin-left: auto; display: flex; align-items: center; gap: 20px; }
   .actions .btn { padding: 11px 18px; font-size: 14px; }
   .burger { display: none; background: none; border: 0; padding: 6px; color: var(--ink); cursor: pointer; }
-  .mobile { display: flex; flex-direction: column; padding: 8px 20px 20px; border-top: 1px solid var(--line); background: #fff; }
+  .mobile { display: flex; flex-direction: column; padding: 8px var(--gutter) 20px; border-top: 1px solid var(--line); background: #fff; }
   .mobile[hidden] { display: none; }
   .mobile a { padding: 12px 0; font-weight: 600; border-bottom: 1px solid var(--line); }
-  @media (max-width: 960px) {
+  @media (max-width: 1020px) {
     .links, .login { display: none; }
     .burger { display: inline-flex; }
   }
