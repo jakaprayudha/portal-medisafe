@@ -2,17 +2,18 @@
 import Icon from './Icon.astro';
 import { site, waLink } from '../data/site';
 const links = [
-  { href: '#fitur', label: 'Fitur' },
-  { href: '#klien', label: 'Klien' },
-  { href: '#integrasi', label: 'Integrasi' },
-  { href: '#satusehat', label: 'SATUSEHAT' },
-  { href: '#harga', label: 'Harga' },
-  { href: '#faq', label: 'FAQ' },
+  { href: '/#fitur', label: 'Fitur' },
+  { href: '/#klien', label: 'Klien' },
+  { href: '/#integrasi', label: 'Integrasi' },
+  { href: '/#satusehat', label: 'SATUSEHAT' },
+  { href: '/#harga', label: 'Harga' },
+  { href: '/#faq', label: 'FAQ' },
+  { href: '/berita/', label: 'Berita' },
 ];
 ---
 <header class="nav" id="nav">
   <div class="container nav-inner">
-    <a href="#" class="brand" aria-label="Medisafe beranda">
+    <a href="/" class="brand" aria-label="Medisafe beranda">
       <img src="/logo.png" alt="Medisafe" width="129" height="44" />
     </a>
     <nav class="links" aria-label="Navigasi utama">

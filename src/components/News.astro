@@ -1,0 +1,32 @@
+---
+// Tiga tulisan terbaru dari CMS. Tetap tersembunyi selama belum ada yang terbit.
+import Icon from './Icon.astro';
+import '../styles/news.css';
+---
+<section class="section" id="berita" hidden>
+  <div class="container">
+    <div class="head">
+      <h2>Berita &amp; artikel terbaru</h2>
+      <a href="/berita/" class="news-back">Lihat semua <Icon name="arrow" size={16} /></a>
+    </div>
+    <div class="news-grid"></div>
+  </div>
+</section>
+
+<style>
+  .head { display: flex; justify-content: space-between; align-items: end; gap: 12px 24px; flex-wrap: wrap; margin-bottom: 32px; }
+  .head h2 { font-size: clamp(28px, 4vw, 42px); font-weight: 800; }
+  .head a { display: inline-flex; align-items: center; gap: 6px; }
+</style>
+
+<script>
+  const section = document.getElementById('berita')!;
+  fetch('/berita/terbaru')
+    .then((r) => (r.ok && r.headers.get('content-type')?.includes('text/html') && r.headers.get('x-cms') ? r.text() : ''))
+    .then((html) => {
+      if (!html.trim()) return;
+      section.querySelector('.news-grid')!.innerHTML = html;
+      section.hidden = false;
+    })
+    .catch(() => {});
+</script>

@@ -1,0 +1,13 @@
+---
+// Kerangka halaman berita. PHP (public/berita/index.php) mengisi penanda %%...%% saat halaman dibuka.
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import CtaFooter from '../../components/CtaFooter.astro';
+import '../../styles/news.css';
+---
+<Layout title="%%TITLE%%" description="%%DESCRIPTION%%" image="%%IMAGE%%">
+  <meta slot="head" name="cms-head" content="%%HEAD%%" />
+  <Navbar />
+  <main class="news"><div class="container" set:html="%%CONTENT%%" /></main>
+  <CtaFooter />
+</Layout>

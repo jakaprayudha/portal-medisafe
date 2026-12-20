@@ -74,6 +74,44 @@ Hampir semua teks ada di `src/data/`, jadi tidak perlu menyentuh komponen.
 
 Angka "klinik aktif" di halaman dihitung otomatis dari jumlah entri.
 
+## CMS berita & artikel
+
+Admin mengelola tulisan di **`/admin/`**: menulis, mengunggah gambar, menyimpan draf, menjadwalkan, dan menerbitkan. Tulisan langsung tampil di `/berita/` tanpa build ulang, dan tiga yang terbaru muncul di beranda.
+
+Dibuat dengan PHP 8.1+ dan SQLite (ekstensi `pdo_sqlite`, `gd` dengan WebP, `dom`, `mbstring`).
+
+### Menjalankan secara lokal
+
+`npm run dev` hanya menampilkan halaman Astro. Untuk CMS:
+
+```bash
+npm run cms:user -- admin "Nama Admin"   # sekali saja, membuat akun
+npm run cms                              # http://localhost:8080/admin/
+```
+
+Perintah `cms:user` yang sama dipakai untuk menambah admin atau mengganti kata sandi yang lupa. Di server: `php cms/user.php admin "Nama Admin"` dari folder website.
+
+### Letak data
+
+Database, gambar, dan sesi disimpan **di luar folder website**, jadi tidak terhapus oleh `npm run deploy`:
+
+| Lingkungan | Folder |
+| --- | --- |
+| Lokal | `cms-data/` (tidak masuk git) |
+| Hostinger | `domains/sehatdigital.id/medisafe-cms-data/` |
+| Lainnya | `cms-data/` di sebelah folder website, atau isi env `MEDISAFE_CMS_DATA` |
+
+Backup cukup dengan menyalin folder tersebut.
+
+### Susunan file
+
+- `public/cms/`: inti CMS (database, login, pembersihan HTML, gambar). Ditutup dari web lewat `.htaccess`.
+- `public/admin/`: panel admin. Editor: [Quill](https://quilljs.com) 2.0.3 di `vendor/`.
+- `public/berita/`: halaman publik. Kerangkanya dari `src/pages/cms/template.astro`, gayanya di `src/styles/news.css`.
+- `cms-router.php`: aturan alamat untuk server lokal. Samakan dengan `public/.htaccess` bila diubah.
+
+Server Nginx tidak membaca `.htaccess`, jadi aturan yang sama harus ditulis di konfigurasi Nginx, dan `client_max_body_size` minimal `12m`.
+
 ## Warna brand
 
 | Token          | Nilai     |

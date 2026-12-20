@@ -1,0 +1,98 @@
+:root { --pink: #d00f70; --pink-50: #fdeef6; --ink: #0f1b2d; --ink-2: #44526a; --line: #d9e0ea; --bg: #f6f9fc; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.55 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+h1 { font-size: 26px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #2f93cf; outline-offset: 2px; }
+
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; padding: 12px 28px; background: #fff; border-bottom: 1px solid var(--line); }
+.top img { display: block; height: 36px; width: auto; }
+.top nav { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.top nav a { text-decoration: none; font-weight: 600; color: var(--ink-2); padding: 6px 0; }
+.top nav a:hover { color: var(--pink); }
+.top form { margin-left: auto; display: flex; align-items: center; gap: 16px; color: var(--ink-2); }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 32px 28px 64px; }
+.narrow { max-width: 440px; display: grid; gap: 20px; }
+.login { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+.login .panel { width: min(400px, 100%); padding: 32px; }
+.login img { height: 48px; width: auto; justify-self: start; }
+.login h1 { font-size: 22px; }
+
+.panel { display: grid; gap: 14px; padding: 20px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+label, .lbl { display: grid; gap: 6px; font-weight: 600; font-size: 14px; }
+input, select, textarea { width: 100%; font: inherit; font-weight: 500; font-size: 15px; color: var(--ink); background: #fff; border: 1px solid #b9c4d3; border-radius: 10px; padding: 10px 12px; }
+textarea { resize: vertical; }
+.hint { font-size: 13px; color: #5b687d; margin-top: -8px; overflow-wrap: anywhere; }
+
+.btn { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; padding: 10px 20px; border: 1px solid var(--pink); border-radius: 10px; background: var(--pink); color: #fff; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.btn:hover { background: #ad0a5c; }
+.btn.alt { background: #fff; color: var(--ink); border-color: #b9c4d3; }
+.btn.alt:hover { background: var(--bg); }
+.btn:disabled { opacity: .55; cursor: progress; }
+.link { background: none; border: 0; padding: 6px 0; font: inherit; font-weight: 600; color: var(--pink); cursor: pointer; text-decoration: none; justify-self: start; }
+.link:hover { text-decoration: underline; }
+.danger { color: #b42318; }
+
+.note { padding: 12px 16px; border-radius: 10px; font-weight: 600; font-size: 14.5px; }
+.note.ok { background: #e3f6ea; color: #0c5a30; margin-bottom: 20px; }
+.note.bad { background: #fdecea; color: #8f1d14; }
+.narrow .note { margin: 0; }
+
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-bottom: 20px; }
+.bar form { margin-left: auto; width: 260px; }
+.empty { padding: 56px 24px; text-align: center; color: var(--ink-2); background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.scroll { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: 13px; color: var(--ink-2); padding: 12px 18px; white-space: nowrap; }
+td { padding: 14px 18px; border-top: 1px solid var(--line); white-space: nowrap; }
+td:first-child { white-space: normal; min-width: 260px; overflow-wrap: anywhere; }
+td a { font-weight: 700; text-decoration: none; }
+td a:hover { color: var(--pink); text-decoration: underline; }
+.pager { display: flex; gap: 24px; margin-top: 16px; }
+.badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+.badge.live { background: #e3f6ea; color: #0c5a30; }
+.badge.draft { background: #e8edf4; color: #3b485d; }
+.badge.soon { background: #fff1cc; color: #6b4800; }
+
+.edit { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; align-items: start; }
+.col { display: grid; gap: 18px; min-width: 0; }
+.big input { font-size: 21px; font-weight: 700; padding: 12px 14px; }
+.quill { background: #fff; border: 1px solid #b9c4d3; border-radius: 12px; margin-top: -10px; }
+.quill .ql-toolbar.ql-snow { border: 0; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 2; background: #fff; border-radius: 12px 12px 0 0; font-family: inherit; }
+.quill .ql-container.ql-snow { border: 0; font: inherit; height: auto; }
+.quill:focus-within { border-color: #2f93cf; box-shadow: 0 0 0 2px #2f93cf; }
+.ql-editor:focus-visible { outline: 0; }
+.ql-editor { min-height: 460px; padding: 22px 24px; font-size: 17px; line-height: 1.7; }
+.ql-editor.ql-blank::before { left: 24px; right: 24px; font-style: normal; color: #5b687d; }
+.ql-editor > * + * { margin-top: .8em; }
+.ql-editor img { border-radius: 10px; }
+.ql-snow .ql-editor h2 { font-size: 25px; font-weight: 800; }
+.ql-snow .ql-editor h3 { font-size: 20px; font-weight: 800; }
+.ql-snow .ql-picker.ql-header { width: 120px; }
+.ql-snow .ql-picker.ql-header .ql-picker-label::before, .ql-snow .ql-picker.ql-header .ql-picker-item::before { content: 'Paragraf' !important; }
+.ql-snow .ql-picker.ql-header [data-value='2']::before { content: 'Judul bagian' !important; }
+.ql-snow .ql-picker.ql-header [data-value='3']::before { content: 'Subjudul' !important; }
+.ql-snow .ql-tooltip { z-index: 3; }
+.ql-snow .ql-tooltip::before { content: 'Buka link:'; }
+.ql-snow .ql-tooltip[data-mode=link]::before { content: 'Alamat link:'; }
+.ql-snow .ql-tooltip a.ql-action::after { content: 'Ubah'; }
+.ql-snow .ql-tooltip a.ql-remove::before { content: 'Hapus'; }
+.ql-snow .ql-tooltip.ql-editing a.ql-action::after { content: 'Simpan'; }
+.ql-snow .ql-tooltip input[type=text] { font: inherit; }
+#cover-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; }
+.file { position: relative; overflow: hidden; }
+.file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.file:focus-within { outline: 3px solid #2f93cf; outline-offset: 2px; }
+.del { margin-top: 24px; }
+
+@media (max-width: 900px) {
+  .edit { grid-template-columns: minmax(0, 1fr); }
+  .wrap { padding: 24px 16px 48px; }
+  .top { padding: 12px 16px; }
+  .bar form { order: 3; width: 100%; margin: 0; }
+  .bar .btn { margin-left: auto; }
+  .ql-editor { min-height: 300px; }
+}

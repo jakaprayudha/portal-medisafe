@@ -7,7 +7,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "deploy": "astro build && rsync -rltz --delete --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r -e \"ssh -i ~/.ssh/imzack_hostinger -p 65002\" dist/ u197092344@145.79.14.156:domains/sehatdigital.id/public_html/medisafe/"
+    "deploy": "astro build && rsync -rltz --delete --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r -e \"ssh -i ~/.ssh/imzack_hostinger -p 65002\" dist/ u197092344@145.79.14.156:domains/sehatdigital.id/public_html/medisafe/",
+    "cms": "astro build && php -d upload_max_filesize=10M -d post_max_size=12M -S localhost:8080 -t dist cms-router.php",
+    "cms:user": "php public/cms/user.php"
   },
   "dependencies": {
     "astro": "^5.0.0"
