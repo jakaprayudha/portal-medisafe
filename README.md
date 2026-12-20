@@ -89,7 +89,11 @@ npm run cms:user -- admin "Nama Admin"   # sekali saja, membuat akun
 npm run cms                              # http://localhost:8080/admin/
 ```
 
-Perintah `cms:user` yang sama dipakai untuk menambah admin atau mengganti kata sandi yang lupa. Di server: `php cms/user.php admin "Nama Admin"` dari folder website.
+Perintah `cms:user` yang sama dipakai untuk menambah admin atau mengganti kata sandi yang lupa. Di Hostinger, jalankan dari komputer lokal:
+
+```sh
+ssh -t -i ~/.ssh/imzack_hostinger -p 65002 u197092344@145.79.14.156 "cd domains/sehatdigital.id/public_html/medisafe && php -d disable_functions= cms/user.php admin 'Nama Admin'"
+```
 
 ### Letak data
 

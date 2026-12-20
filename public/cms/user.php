@@ -11,9 +11,12 @@ if (!preg_match('/^[a-zA-Z0-9._-]{3,40}$/', $username) || $name === '') {
     exit(1);
 }
 $tty = stream_isatty(STDIN);
-if ($tty) { echo "Kata sandi (min. 10 karakter): "; shell_exec('stty -echo'); }
+// Hosting bersama sering mematikan shell_exec: ketikan lalu tidak bisa disembunyikan dari sini.
+$hide = $tty && function_exists('shell_exec');
+if ($tty) echo 'Kata sandi (min. 10 karakter' . ($hide ? '' : ', ketikan terlihat') . '): ';
+if ($hide) shell_exec('stty -echo');
 $pass = rtrim((string) fgets(STDIN), "\r\n");
-if ($tty) { shell_exec('stty echo'); echo "\n"; }
+if ($hide) { shell_exec('stty echo'); echo "\n"; }
 if (mb_strlen($pass) < 10) { fwrite(STDERR, "Kata sandi minimal 10 karakter.\n"); exit(1); }
 
 query('INSERT INTO users (username, name, password) VALUES (?, ?, ?)
